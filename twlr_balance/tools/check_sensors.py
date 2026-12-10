@@ -12,7 +12,7 @@
 import sys, os, time, threading, argparse, csv, math, select, termios, tty
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import config as C, model
-from teensy_link import Parser, encode_cmd, IX_FLAGS, IX_IMUOK, IX_HBHZ, IX_ENCHZ
+from teensy_link import Parser, encode_cmd, IX_FLAGS, IX_IMUOK, IX_HBHZ, IX_ENCHZ, IX_HIPABS_L, IX_HIPABS_R, IX_IQ_L, IX_IQ_R, IX_VBUS
 
 class TeensyReader(threading.Thread):
     def __init__(self, port):
@@ -145,6 +145,8 @@ def main():
                     L.append(f"  [CAN ODrive] 살아있음 L={(fl>>4)&1} R={(fl>>5)&1} {ok(fl&48 == 48)}  closed-loop L={(fl>>6)&1} R={(fl>>7)&1}"
                              f"   바퀴속도(Teensy 계산) {vm:+.2f} m/s  위치 {xm:+.2f} m")
                     L.append(f"              수신: 하트비트 {hbhz:4.0f} Hz (정상 ~20) {ok(hbhz > 10)}  엔코더 응답 {enchz:4.0f} Hz (정상 ~500) {ok(enchz > 300)}")
+                    L.append(f"              바퀴 토크 L={C.WHEEL_KT * pk[IX_IQ_L]:+.2f} R={C.WHEEL_KT * pk[IX_IQ_R]:+.2f} N*m (전류 {pk[IX_IQ_L]:+.2f}/{pk[IX_IQ_R]:+.2f} A)   배터리 {pk[IX_VBUS]:.1f} V")
+                    L.append(f"  HIP 절대각 L={pk[IX_HIPABS_L]:+7.2f} R={pk[IX_HIPABS_R]:+7.2f} deg (FREE 에서도 표시, 전원 꺼도 같은 값)")
                     L.append(f"        rel L={hl:+6.2f} R={hr:+6.2f} deg (h 기준, hold 중에만)   tau L={tl_:+5.2f} R={tr:+5.2f} N*m   vel L={vl:+6.1f} R={vr:+6.1f} deg/s")
                     ang = p if C.IMU_AXIS == "pitch" else r
                     th_body = C.IMU_SIGN*math.degrees(ang) - C.IMU_MOUNT_DEG
