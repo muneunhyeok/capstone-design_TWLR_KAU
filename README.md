@@ -13,7 +13,28 @@
 
 <sub>GIF 는 1.5~2 배속 미리보기입니다. 클릭하면 원본 mp4 로 이동합니다.</sub>
 
+<table>
+<tr>
+<td width="30%" align="center"><a href="hardware/media/balancing-2026-11-22-floor.mp4"><img src="docs/readme/balancing.gif" width="220" alt="TWLR 실물 밸런싱"></a></td>
+<td>
+
+### ✅ 실물 밸런싱 성공 (2026-11-22)
+
+Teensy 4.1 하나가 **CAN 1 Mbps 한 줄**로 고관절 DM4340P ×2 + ODrive(인휠 ×2)를 묶고, BNO085 자세로
+**250 Hz 밸런싱 제어(속도 PI → 기울기 PD)** 를 직접 돌립니다. Khadas VIM4 는 키보드 명령 · 상태 표시 · CSV 로그만 맡습니다.
+
+- 코드: [`twlr_balance/`](twlr_balance/) · 실행 순서 · 확정 설정: [전장 07](docs/electronics/07-balancing-v3-teensy.md)
+- 영상: [바닥 밸런싱 20 s](hardware/media/balancing-2026-11-22-floor.mp4) · [시험 장면 63 s](hardware/media/balancing-2026-11-22-test.mp4)
+- 다음: 선회 → 스쿼트 → 롤 → ROS 2 브리지 — [전장 08 로드맵](docs/electronics/08-next-motions-roadmap.md)
+- ⚠️ **현재 실물 구동은 ROS 2 를 쓰지 않습니다** (아래 10월 계획과 다름 — 차이표는 [07 §1](docs/electronics/07-balancing-v3-teensy.md#1-지금-구조--ros-2-를-쓰지-않음))
+
+</td>
+</tr>
+</table>
+
 > **최근 변경 (2026-11)**
+> - **실물 밸런싱 성공 (11-22)** — 밸런싱 계산을 Teensy 로 옮긴 v3 코드 · 펌웨어, 실행 순서, 확정 설정값, 영상 2편 → [`twlr_balance/`](twlr_balance/) · [07](docs/electronics/07-balancing-v3-teensy.md)
+> - **스쿼트 · 롤 · 선회 · ROS 2 계획** — 높이별 힙 토크 · CoM 오프셋 표, 펌웨어 수정 지점, 시험 순서 → [08](docs/electronics/08-next-motions-roadmap.md)
 > - **고관절 DM4340P 실물 구동** — 좌 · 우 CAN ID 설정(1 / 0x11, 2 / 0x12) · 2개 동시 구동 · 방향 부호 확인, 바퀴 접지 상태에서 다리 접힘 · 펼침 성공 (11-16). 시험 스케치 `dm_config_tool` · `dm_dual_test` · `hip_step_test` + 로그 플롯 → [firmware/bringup](firmware/bringup/) · [05 시험 절차](docs/electronics/05-hip-drive-test-procedure.md)
 > - **고관절 토크 실측** — 실측 토크 = Kp × 추종 오차(처짐 6° → 2.8 ~ 3.4 N·m), PD 만으로는 몸통을 못 들어 중력보상 ff 도입 → [06 토크 · 중력보상](docs/electronics/06-hip-torque-gravity-comp.md)
 > - **10주차 · 11주차 추가분 발표 정리** → [10주차](docs/presentations/2026-2-week10/) · [11주차](docs/presentations/2026-2-week11/)
@@ -31,7 +52,7 @@
 | | 내용 | 진입점 |
 |---|---|---|
 | **기구 설계 (CAD)** | CATIA, Fusion 360 어셈블리, 3D 프린팅 STL, 구조·정역학 해석 | **[`hardware/`](hardware/)** |
-| **전장 · 제어** | CAN 통합 구동 계획(DM4340P · ODrive · IMU → Teensy 500 Hz → ROS 2), 제어 원리, 운용 방법, 설정 스크립트 | [`docs/electronics/`](docs/electronics/) · [`firmware/`](firmware/) · [`host/`](host/) |
+| **전장 · 제어** | **실물 밸런싱 코드 v3** (Teensy 250 Hz + Khadas 파이썬), CAN 통합 구동 계획, 제어 원리, 운용 방법, 설정 스크립트 | [`twlr_balance/`](twlr_balance/) · [`docs/electronics/`](docs/electronics/) · [`firmware/`](firmware/) · [`host/`](host/) |
 | **ROS 2 · 시뮬레이션** | 새 URDF + Gazebo Harmonic 균형 시뮬레이션, 구버전 Fusion URDF | [`sim/`](sim/) · [`docs/simulation/`](docs/simulation/) · 구버전: [`urdf/`](urdf/) · [아래 섹션](#ros-2-robot-description) |
 
 ---
@@ -79,8 +100,11 @@
 
 ## 전장 · 제어 — CAN 통합 구동 계획
 
-**Teensy 4.1 이 CAN1(고관절) · CAN2(휠) · I²C(IMU)를 500 Hz 로 직접 돌리고, LattePanda 는 ROS 2 로 명령 · 기록만 맡습니다.**
-상태 (2026-11-16): 휠 M0 · M1 캘리브 · IMU 단품 확인, 고관절 DM4340P 좌우 ID · 2개 동시 구동 · 다리 접힘 · 펼침 확인 → 다음: 중력보상 ff 실측, DM 타임아웃 · 스토퍼, ODrive CAN2 전환. 시험용 상위 보드는 Khadas VIM4
+> **2026-11-22 실제 구현은 아래 10월 계획과 다릅니다** — CAN1 하나에 힙 + ODrive, ODrive 속도 모드, Teensy 250 Hz 밸런싱,
+> 상위는 ROS 2 가 아닌 파이썬 스크립트. → [07 실물 밸런싱 v3](docs/electronics/07-balancing-v3-teensy.md)
+
+**(10월 계획)** Teensy 4.1 이 CAN1(고관절) · CAN2(휠) · I²C(IMU)를 500 Hz 로 직접 돌리고, LattePanda 는 ROS 2 로 명령 · 기록만 맡습니다.
+상태: 휠 · IMU 단품 구동 확인 → 고관절 DM4340P 입고 후 bring-up 8단계 진행 예정 (2026-10 기준)
 
 | 항목 | 내용 |
 |---|---|
@@ -96,6 +120,8 @@
 [04 단품 시험 진행](docs/electronics/04-bringup-progress.md) ·
 [05 고관절 구동 시험 절차](docs/electronics/05-hip-drive-test-procedure.md) ·
 [06 토크 실측 · 중력보상](docs/electronics/06-hip-torque-gravity-comp.md) ·
+[**07 실물 밸런싱 v3**](docs/electronics/07-balancing-v3-teensy.md) ·
+[**08 스쿼트 · 롤 · 선회 · ROS 2 계획**](docs/electronics/08-next-motions-roadmap.md) ·
 설정: [ODrive CAN](host/odrive_can_setup.odrivetool.py) · [DM4340P](host/dm4340p_setup.md)
 
 ## Gazebo 시뮬레이션

@@ -10,7 +10,10 @@
 | [04 단품 시험 진행 · 다음 단계 · 원격 조종](04-bringup-progress.md) | 2026-11 시험 결과(DM 단품 · 좌우 ID · 2개 동시 · 다리 구동), 언어 · 역할, 다음 단계, 노트북 vs 게임패드 조종, failsafe | — |
 | [05 고관절 구동 시험 절차 (Khadas · Teensy)](05-hip-drive-test-procedure.md) | 노트북 SSH → Khadas 빌드 · 업로드 → `hip_step_test` 시험 → 로그 플롯, 겪은 문제와 해결 | — |
 | [06 고관절 토크 실측 · 중력보상](06-hip-torque-gravity-comp.md) | 실측 토크 = Kp × 오차, 펼침이 접힘보다 어려운 이유, 각도별 중력보상 LUT · 부호 처리 · 확인 순서 | — |
+| [**07 실물 밸런싱 v3 (11-22)**](07-balancing-v3-teensy.md) | 실제 구현 구조(ROS 2 미사용), 10월 계획과의 차이표, 제어식, 확정 설정, 실행 순서, 알려진 문제 | — |
+| [**08 다음 단계 계획**](08-next-motions-roadmap.md) | 안전 선행 작업, 선회 요레이트 피드백, 스쿼트(펌웨어 수정 지점 · 높이별 토크 표), 롤, ROS 2 브리지 노드 | — |
 
 설정 파일: [`host/odrive_can_setup.odrivetool.py`](../../host/odrive_can_setup.odrivetool.py) · [`host/dm4340p_setup.md`](../../host/dm4340p_setup.md)
 
-> 상태 (2026-11-16): DM4340P 좌우 ID 설정 · 2개 동시 구동 · 방향 부호 확인, 바퀴 접지 상태 고관절 접힘 · 펼침 성공. 휠 M0 · M1 캘리브 완료, Teensy USB 끊김 해결. 통합 펌웨어 · ROS 2 패키지 소스는 아직 저장소에 포함되지 않았습니다. 진행은 [04](04-bringup-progress.md).
+> 상태 (2026-11-22): **실물 밸런싱 성공.** 통합 펌웨어와 상위 코드는 [`twlr_balance/`](../../twlr_balance/)에 있습니다. ROS 2 패키지는 아직 없습니다 (계획: [08 §4](08-next-motions-roadmap.md#4-ros-2-로-올리기)).
+> 01–03 은 10월 계획 기준이라 CAN 버스 구성 · ODrive 모드 · 노드 번호가 실제와 다릅니다 → [07 §1 차이표](07-balancing-v3-teensy.md#10월-계획-문서01와-달라진-점).
