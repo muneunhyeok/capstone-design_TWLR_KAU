@@ -1,5 +1,7 @@
 # 07 — 실물 밸런싱 성공 (2026-11-22, Teensy 제어 v3)
 
+> **2026-12-10 안내** — 11-22 당시 기록입니다. 이후 코드(v6.2)에서는 v2 백업 파일(`main.py` 등)이 빠졌고(원본은 git 기록 `9aaea0b`), 설정값도 바뀌었습니다 → [09 이후 진행 · 현재 설정값](09-balancing-v5-v6-tests.md)
+
 <p align="center"><img src="../readme/balancing.gif" width="240" alt="TWLR 실물 밸런싱"></p>
 
 영상: [바닥 밸런싱 (20 s)](../../hardware/media/balancing-2026-11-22-floor.mp4) ·

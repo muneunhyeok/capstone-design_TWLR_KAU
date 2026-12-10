@@ -12,8 +12,12 @@
 | [06 고관절 토크 실측 · 중력보상](06-hip-torque-gravity-comp.md) | 실측 토크 = Kp × 오차, 펼침이 접힘보다 어려운 이유, 각도별 중력보상 LUT · 부호 처리 · 확인 순서 | — |
 | [**07 실물 밸런싱 v3 (11-22)**](07-balancing-v3-teensy.md) | 실제 구현 구조(ROS 2 미사용), 10월 계획과의 차이표, 제어식, 확정 설정, 실행 순서, 알려진 문제 | — |
 | [**08 다음 단계 계획**](08-next-motions-roadmap.md) | 안전 선행 작업, 선회 요레이트 피드백, 스쿼트(펌웨어 수정 지점 · 높이별 토크 표), 롤, ROS 2 브리지 노드 | — |
+| [**09 밸런싱 v4 → v6.2 시험 기록 (11-23 ~ 12-05)**](09-balancing-v5-v6-tests.md) | 균형점 표 · 자동 일어서기 · 힙 FF · 스쿼트 · 롤 · 주행 · 게임패드 · 한 번에 일어서기 · 속도 기어, 12-02 속도 시험, 12-05 넘어짐 · ODrive 고장, 현재 설정값 | — |
+| [**10 바퀴 드라이버 교체 (BCB5910CND)**](10-wheel-driver-bcb5910cnd.md) | ODrive ↔ BCB 대응표, CAN ID · 부하, 4모터 시험 스케치, 첫 연결 순서, 보호 기능 · 남는 위험, 미확인 항목 | — |
+
+시험 원자료(케이스 메모 · 그래프 · 요약 보고서): [`test-logs/`](test-logs/)
 
 설정 파일: [`host/odrive_can_setup.odrivetool.py`](../../host/odrive_can_setup.odrivetool.py) · [`host/dm4340p_setup.md`](../../host/dm4340p_setup.md)
 
-> 상태 (2026-11-22): **실물 밸런싱 성공.** 통합 펌웨어와 상위 코드는 [`twlr_balance/`](../../twlr_balance/)에 있습니다. ROS 2 패키지는 아직 없습니다 (계획: [08 §4](08-next-motions-roadmap.md#4-ros-2-로-올리기)).
+> 상태 (2026-12-10): 밸런싱 · 스쿼트 · 롤 · 주행 · 선회 · 게임패드 조종까지 실물 확인 (코드 v6.2, [`twlr_balance/`](../../twlr_balance/)). 12-05 ODrive 고장으로 **바퀴 드라이버를 BCB5910CND 로 교체 중** — 노드 응답 확인 단계 ([10](10-wheel-driver-bcb5910cnd.md)). ROS 2 패키지는 아직 없습니다 (계획: [08 §4](08-next-motions-roadmap.md#4-ros-2-로-올리기)).
 > 01–03 은 10월 계획 기준이라 CAN 버스 구성 · ODrive 모드 · 노드 번호가 실제와 다릅니다 → [07 §1 차이표](07-balancing-v3-teensy.md#10월-계획-문서01와-달라진-점).

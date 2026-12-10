@@ -9,7 +9,9 @@
 
 Teensy 펌웨어: [`../firmware/`](../firmware/)
 
-> **2026-11-22 실제 설정은 다름**: ODrive CAN 노드 **3 = 왼쪽(axis0), 4 = 오른쪽(axis1)**, 1 Mbps, **속도 모드**, 워치독 꺼짐. 상위 코드는 [`../twlr_balance/`](../twlr_balance/) (Khadas VIM4).
+> **2026-11-22 실제 설정은 다름**: ODrive CAN 노드 **3 = 왼쪽(axis0), 4 = 오른쪽(axis1)**, 1 Mbps, **속도 모드**, 워치독 꺼짐. 상위 코드는 [`../twlr_balance/`](../twlr_balance/) (Khadas VIM4, v6.2).
+>
+> **2026-12**: ODrive 3.6 이 12-05 고장 → 바퀴 드라이버를 누리로봇 BCB5910CND 로 교체 중이라 이 폴더의 ODrive 설정 스크립트는 기록용입니다 → [`docs/electronics/10`](../docs/electronics/10-wheel-driver-bcb5910cnd.md)
 
 ```
 현재 (3주차)

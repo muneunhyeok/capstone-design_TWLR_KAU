@@ -25,14 +25,21 @@ Teensy 4.1 하나가 **CAN 1 Mbps 한 줄**로 고관절 DM4340P ×2 + ODrive(�
 
 - 코드: [`twlr_balance/`](twlr_balance/) · 실행 순서 · 확정 설정: [전장 07](docs/electronics/07-balancing-v3-teensy.md)
 - 영상: [바닥 밸런싱 20 s](hardware/media/balancing-2026-11-22-floor.mp4) · [시험 장면 63 s](hardware/media/balancing-2026-11-22-test.mp4)
-- 다음: 선회 → 스쿼트 → 롤 → ROS 2 브리지 — [전장 08 로드맵](docs/electronics/08-next-motions-roadmap.md)
+- 이후 (~12-05): 스쿼트 · 롤 · 주행 · 선회 · 게임패드 · 한 번에 일어서기 · 속도 기어까지 실물 확인 (코드 v6.2) — [전장 09](docs/electronics/09-balancing-v5-v6-tests.md)
+- 지금: 12-05 ODrive 고장 → 바퀴 드라이버 BCB5910CND 교체 중 — [전장 10](docs/electronics/10-wheel-driver-bcb5910cnd.md) · 그다음 ROS 2 — [전장 08](docs/electronics/08-next-motions-roadmap.md)
 - ⚠️ **현재 실물 구동은 ROS 2 를 쓰지 않습니다** (아래 10월 계획과 다름 — 차이표는 [07 §1](docs/electronics/07-balancing-v3-teensy.md#1-지금-구조--ros-2-를-쓰지-않음))
 
 </td>
 </tr>
 </table>
 
-> **최근 변경 (2026-11)**
+> **최근 변경 (2026-12)**
+> - **밸런싱 코드 v6.2** — 균형점 표 · 자동 일어서기 · 힙 중력/마찰 FF(좌우 따로) · 사인 스쿼트 · 롤 · 주행 · 선회, **F710 게임패드**, 쪼그린 자세에서 **한 번에 일어서기**, **속도 기어**(0.2 ~ 0.6 m/s) → [`twlr_balance/`](twlr_balance/) · [09 시험 기록](docs/electronics/09-balancing-v5-v6-tests.md)
+> - **12-02 주행 속도 시험** — 같은 게인으로 기어 0.4 ~ 0.8, 0.8 은 목표 기울기 한계(8°)에 걸려 0.6 까지가 안전 → [09 §3](docs/electronics/09-balancing-v5-v6-tests.md#3-12-02-주행-속도-시험-같은-게인-kpv-0117--kiv-0054)
+> - **12-05 넘어짐 · ODrive 3.6 고장** → 바퀴 드라이버를 **누리로봇 BCB5910CND** 로 교체 중 (장착 · 배선 완료, CAN 응답 확인 중) → [10 바퀴 드라이버 교체](docs/electronics/10-wheel-driver-bcb5910cnd.md)
+> - 시험 원자료(11-25 케이스 13건, 12-02 · 12-05 그래프 · 요약 보고서) → [`docs/electronics/test-logs/`](docs/electronics/test-logs/) · 고관절 스토퍼 1차 검토 → [기구 06](docs/mechanical/06-hip-stopper-review.md)
+>
+> **2026-11**
 > - **실물 밸런싱 성공 (11-22)** — 밸런싱 계산을 Teensy 로 옮긴 v3 코드 · 펌웨어, 실행 순서, 확정 설정값, 영상 2편 → [`twlr_balance/`](twlr_balance/) · [07](docs/electronics/07-balancing-v3-teensy.md)
 > - **스쿼트 · 롤 · 선회 · ROS 2 계획** — 높이별 힙 토크 · CoM 오프셋 표, 펌웨어 수정 지점, 시험 순서 → [08](docs/electronics/08-next-motions-roadmap.md)
 > - **고관절 DM4340P 실물 구동** — 좌 · 우 CAN ID 설정(1 / 0x11, 2 / 0x12) · 2개 동시 구동 · 방향 부호 확인, 바퀴 접지 상태에서 다리 접힘 · 펼침 성공 (11-16). 시험 스케치 `dm_config_tool` · `dm_dual_test` · `hip_step_test` + 로그 플롯 → [firmware/bringup](firmware/bringup/) · [05 시험 절차](docs/electronics/05-hip-drive-test-procedure.md)
@@ -52,7 +59,7 @@ Teensy 4.1 하나가 **CAN 1 Mbps 한 줄**로 고관절 DM4340P ×2 + ODrive(�
 | | 내용 | 진입점 |
 |---|---|---|
 | **기구 설계 (CAD)** | CATIA, Fusion 360 어셈블리, 3D 프린팅 STL, 구조·정역학 해석 | **[`hardware/`](hardware/)** |
-| **전장 · 제어** | **실물 밸런싱 코드 v3** (Teensy 250 Hz + Khadas 파이썬), CAN 통합 구동 계획, 제어 원리, 운용 방법, 설정 스크립트 | [`twlr_balance/`](twlr_balance/) · [`docs/electronics/`](docs/electronics/) · [`firmware/`](firmware/) · [`host/`](host/) |
+| **전장 · 제어** | **실물 밸런싱 코드 v6.2** (Teensy 250 Hz + Khadas 파이썬 · 게임패드), 시험 기록, 바퀴 드라이버 교체, CAN 통합 구동 계획, 제어 원리, 운용 방법, 설정 스크립트 | [`twlr_balance/`](twlr_balance/) · [`docs/electronics/`](docs/electronics/) · [`firmware/`](firmware/) · [`host/`](host/) |
 | **ROS 2 · 시뮬레이션** | 새 URDF + Gazebo Harmonic 균형 시뮬레이션, 구버전 Fusion URDF | [`sim/`](sim/) · [`docs/simulation/`](docs/simulation/) · 구버전: [`urdf/`](urdf/) · [아래 섹션](#ros-2-robot-description) |
 
 ---
@@ -71,7 +78,7 @@ Teensy 4.1 하나가 **CAN 1 Mbps 한 줄**로 고관절 DM4340P ×2 + ODrive(�
 | **고관절** | Damiao **DM-J4340P-2EC** × 2 (40:1, CAN) |
 | **휠** | **WA172E** 인휠모터 Ø172 × 2 (4-M6 PCD36 체결) |
 | **다리** | 좌우 **4절 링크**, 기구학 한계 Δθ = −27.1° … +36.1° · 팀 권장 운용범위 −20.9° … +21.6° (3주차) |
-| **전장** | LattePanda (상위) · Teensy 4.1 (하위) · BNO085 IMU · CAN 트랜시버 · ODrive (휠) |
+| **전장** | Khadas VIM4 (상위, 계획 문서의 LattePanda 자리) · Teensy 4.1 (하위) · BNO085 IMU · CAN 트랜시버 · 바퀴 드라이버 (ODrive 3.6 → 누리로봇 BCB5910CND 교체 중) · 6S 22.2 V 배터리 |
 
 **영상** — [모션 쇼케이스 — SQUAT · ROLL · DRIVE · TURN](hardware/media/motion-showcase.mp4) (42 s) ·
 [어셈블리 v2](hardware/media/assembly-animation-v2.mp4) (36 s) ·
@@ -83,6 +90,7 @@ Teensy 4.1 하나가 **CAN 1 Mbps 한 줄**로 고관절 DM4340P ×2 + ODrive(�
 [03 질량·무게중심·힙토크](docs/mechanical/03-mass-cog-hip-torque.md) ·
 [04 3D프린팅 방향·인필](docs/mechanical/04-print-orientation-infill.md) ·
 [**05 고관절 DM4340P 변경**](docs/mechanical/05-hip-actuator-DM4340P.md) ·
+[06 고관절 스토퍼 1차 검토](docs/mechanical/06-hip-stopper-review.md) ·
 [구매 BOM](hardware/bom/)
 
 ## 핵심 해석 결과
@@ -100,8 +108,9 @@ Teensy 4.1 하나가 **CAN 1 Mbps 한 줄**로 고관절 DM4340P ×2 + ODrive(�
 
 ## 전장 · 제어 — CAN 통합 구동 계획
 
-> **2026-11-22 실제 구현은 아래 10월 계획과 다릅니다** — CAN1 하나에 힙 + ODrive, ODrive 속도 모드, Teensy 250 Hz 밸런싱,
-> 상위는 ROS 2 가 아닌 파이썬 스크립트. → [07 실물 밸런싱 v3](docs/electronics/07-balancing-v3-teensy.md)
+> **실제 구현은 아래 10월 계획과 다릅니다** — CAN1 하나에 힙 + 바퀴 드라이버, 바퀴 속도 모드, Teensy 250 Hz 밸런싱,
+> 상위는 ROS 2 가 아닌 파이썬 스크립트. → [07 실물 밸런싱 v3](docs/electronics/07-balancing-v3-teensy.md) · [09 이후 진행 (v6.2)](docs/electronics/09-balancing-v5-v6-tests.md)
+> 현재 상태 (2026-12-10): 바퀴 드라이버 ODrive 3.6 고장 → BCB5910CND 교체 중 ([10](docs/electronics/10-wheel-driver-bcb5910cnd.md))
 
 **(10월 계획)** Teensy 4.1 이 CAN1(고관절) · CAN2(휠) · I²C(IMU)를 500 Hz 로 직접 돌리고, LattePanda 는 ROS 2 로 명령 · 기록만 맡습니다.
 상태: 휠 · IMU 단품 구동 확인 → 고관절 DM4340P 입고 후 bring-up 8단계 진행 예정 (2026-10 기준)
@@ -122,6 +131,8 @@ Teensy 4.1 하나가 **CAN 1 Mbps 한 줄**로 고관절 DM4340P ×2 + ODrive(�
 [06 토크 실측 · 중력보상](docs/electronics/06-hip-torque-gravity-comp.md) ·
 [**07 실물 밸런싱 v3**](docs/electronics/07-balancing-v3-teensy.md) ·
 [**08 스쿼트 · 롤 · 선회 · ROS 2 계획**](docs/electronics/08-next-motions-roadmap.md) ·
+[**09 밸런싱 v4 → v6.2 시험 기록**](docs/electronics/09-balancing-v5-v6-tests.md) ·
+[**10 바퀴 드라이버 교체 (BCB5910CND)**](docs/electronics/10-wheel-driver-bcb5910cnd.md) ·
 설정: [ODrive CAN](host/odrive_can_setup.odrivetool.py) · [DM4340P](host/dm4340p_setup.md)
 
 ## Gazebo 시뮬레이션

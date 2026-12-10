@@ -10,9 +10,11 @@
 
 호스트 수신 코드: [`../host/imu_serial_reader.py`](../host/imu_serial_reader.py)
 
-## 통합 펌웨어 — 실제 구현 (2026-11-22)
+## 통합 펌웨어 — 실제 구현 (v5.8, 2026-12-02)
 
-**[`../twlr_balance/firmware/twlr_bridge/`](../twlr_balance/firmware/twlr_bridge/)** — CAN1 하나에 DM4340P ×2 + ODrive, BNO085, 250 Hz 밸런싱. 실물 밸런싱 성공. 설명은 [`docs/electronics/07`](../docs/electronics/07-balancing-v3-teensy.md).
+**[`../twlr_balance/firmware/twlr_bridge/`](../twlr_balance/firmware/twlr_bridge/)** — CAN1 하나에 DM4340P ×2 + ODrive, BNO085, 힙 500 Hz · 밸런싱 250 Hz, 스쿼트 · 롤 · 일어서기 궤적 생성, 안전. 파이썬 `main_teensy.py` v6.2 와 짝(상태 패킷 200 B). 처음 구조: [07](../docs/electronics/07-balancing-v3-teensy.md) · 이후 진행: [09](../docs/electronics/09-balancing-v5-v6-tests.md)
+
+> 바퀴 드라이버를 ODrive 3.6 → 누리로봇 BCB5910CND 로 바꾸는 중이라 바퀴 CAN 계층이 바뀔 예정입니다. 4모터 시험 스케치 `twlr_4motor_test` 는 실물 확인 후 `bringup/` 에 추가합니다 → [10](../docs/electronics/10-wheel-driver-bcb5910cnd.md)
 
 ## (10월) 통합 펌웨어 계획
 
