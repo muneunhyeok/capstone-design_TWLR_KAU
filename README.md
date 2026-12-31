@@ -1,5 +1,22 @@
 # TWLR — 2륜 밸런싱 로봇 (한국항공대 캡스톤디자인)
 
+<table>
+<tr>
+<td width="24%" align="center"><a href="docs/awards/2026-capstone-gold-award.pdf"><img src="docs/readme/gold-award.jpg" width="170" alt="캡스톤디자인 포스터 발표 금상 상장"></a></td>
+<td>
+
+### 🏆 캡스톤디자인 포스터 발표 금상 — 22팀 중 1위
+
+한국항공대학교 항공우주 및 기계공학부 「2026년 항공우주기계의 날」 (2026-12-17)
+
+- **주제**: 양바퀴 다관절 로봇 기구설계 및 제작, 시스템 통합 및 실험
+- **팀 KAU_Dynamics**: 권소령 · 문은혁 · 정성훈 · 정원석 / 지도교수 권상주
+- [상장 원본 (PDF)](docs/awards/2026-capstone-gold-award.pdf)
+
+</td>
+</tr>
+</table>
+
 ## 최종 구동 영상 (2026-12)
 
 <p align="center"><a href="hardware/media/final-demo.mp4"><img src="docs/readme/final-demo.gif" width="720" alt="TWLR 최종 구동 — 스쿼트, 롤링, 밸런싱, 선회 주행, 주행"></a></p>
@@ -43,6 +60,7 @@ Teensy 4.1 하나가 **CAN 1 Mbps 한 줄**로 고관절 DM4340P ×2 + ODrive(�
 </table>
 
 > **최근 변경 (2026-12)**
+> - **캡스톤디자인 포스터 발표 금상** (22팀 중 1위, 12-17) → [상장](docs/awards/2026-capstone-gold-award.pdf)
 > - **최종 구동 영상 추가** — 실물 스쿼트 · 롤링 · 밸런싱 · 선회 · 주행 (52 s) → [영상](hardware/media/final-demo.mp4)
 > - **밸런싱 코드 v6.2** — 균형점 표 · 자동 일어서기 · 힙 중력/마찰 FF(좌우 따로) · 사인 스쿼트 · 롤 · 주행 · 선회, **F710 게임패드**, 쪼그린 자세에서 **한 번에 일어서기**, **속도 기어**(0.2 ~ 0.6 m/s) → [`twlr_balance/`](twlr_balance/) · [09 시험 기록](docs/electronics/09-balancing-v5-v6-tests.md)
 > - **12-02 주행 속도 시험** — 같은 게인으로 기어 0.4 ~ 0.8, 0.8 은 목표 기울기 한계(8°)에 걸려 0.6 까지가 안전 → [09 §3](docs/electronics/09-balancing-v5-v6-tests.md#3-12-02-주행-속도-시험-같은-게인-kpv-0117--kiv-0054)
