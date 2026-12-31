@@ -1,5 +1,14 @@
 # TWLR — 2륜 밸런싱 로봇 (한국항공대 캡스톤디자인)
 
+## 최종 구동 영상 (2026-12)
+
+<p align="center"><a href="hardware/media/final-demo.mp4"><img src="docs/readme/final-demo.gif" width="720" alt="TWLR 최종 구동 — 스쿼트, 롤링, 밸런싱, 선회 주행, 주행"></a></p>
+
+실물 로봇의 다섯 동작을 한 화면에 모은 영상입니다. **스쿼트 · 롤링 · 밸런싱(발로 밀어도 다시 균형) · 선회 주행 · 복도 주행**<br>
+[▶ 원본 영상 (52 s)](hardware/media/final-demo.mp4) · <sub>위 GIF 는 1.5 배속 미리보기</sub>
+
+## 시뮬레이션 · 어셈블리
+
 <table>
 <tr>
 <td width="50%" align="center"><a href="hardware/media/motion-showcase.mp4"><img src="docs/readme/showcase.gif" alt="TWLR 모션 쇼케이스"></a></td>
@@ -34,6 +43,7 @@ Teensy 4.1 하나가 **CAN 1 Mbps 한 줄**로 고관절 DM4340P ×2 + ODrive(�
 </table>
 
 > **최근 변경 (2026-12)**
+> - **최종 구동 영상 추가** — 실물 스쿼트 · 롤링 · 밸런싱 · 선회 · 주행 (52 s) → [영상](hardware/media/final-demo.mp4)
 > - **밸런싱 코드 v6.2** — 균형점 표 · 자동 일어서기 · 힙 중력/마찰 FF(좌우 따로) · 사인 스쿼트 · 롤 · 주행 · 선회, **F710 게임패드**, 쪼그린 자세에서 **한 번에 일어서기**, **속도 기어**(0.2 ~ 0.6 m/s) → [`twlr_balance/`](twlr_balance/) · [09 시험 기록](docs/electronics/09-balancing-v5-v6-tests.md)
 > - **12-02 주행 속도 시험** — 같은 게인으로 기어 0.4 ~ 0.8, 0.8 은 목표 기울기 한계(8°)에 걸려 0.6 까지가 안전 → [09 §3](docs/electronics/09-balancing-v5-v6-tests.md#3-12-02-주행-속도-시험-같은-게인-kpv-0117--kiv-0054)
 > - **12-05 넘어짐 · ODrive 3.6 고장** → 바퀴 드라이버를 **누리로봇 BCB5910CND** 로 교체 중 (장착 · 배선 완료, CAN 응답 확인 중) → [10 바퀴 드라이버 교체](docs/electronics/10-wheel-driver-bcb5910cnd.md)
@@ -80,7 +90,8 @@ Teensy 4.1 하나가 **CAN 1 Mbps 한 줄**로 고관절 DM4340P ×2 + ODrive(�
 | **다리** | 좌우 **4절 링크**, 기구학 한계 Δθ = −27.1° … +36.1° · 팀 권장 운용범위 −20.9° … +21.6° (3주차) |
 | **전장** | Khadas VIM4 (상위, 계획 문서의 LattePanda 자리) · Teensy 4.1 (하위) · BNO085 IMU · CAN 트랜시버 · 바퀴 드라이버 (ODrive 3.6 → 누리로봇 BCB5910CND 교체 중) · 6S 22.2 V 배터리 |
 
-**영상** — [모션 쇼케이스 — SQUAT · ROLL · DRIVE · TURN](hardware/media/motion-showcase.mp4) (42 s) ·
+**영상** — [**최종 구동 (실물)**](hardware/media/final-demo.mp4) (52 s) ·
+[모션 쇼케이스 — SQUAT · ROLL · DRIVE · TURN](hardware/media/motion-showcase.mp4) (42 s) ·
 [어셈블리 v2](hardware/media/assembly-animation-v2.mp4) (36 s) ·
 [토르소 출력 시뮬레이션](hardware/media/torso-print-sim-cura.mp4) ·
 [어셈블리 v1](hardware/media/assembly-animation.mp4) (27 s)
@@ -363,7 +374,7 @@ ros2 param get /robot_state_publisher robot_description
 | `hardware/print/print-ready/` | 슬라이서용 STL — 구멍 없음 + 눕힘 + 베드 최적 회전 |
 | `hardware/print/as-designed/` | 설계 그대로의 STL (구멍 포함) |
 | `hardware/analysis/` | 질량·힙토크·볼트·프린팅 강도 해석 스크립트 + 결과 |
-| `hardware/media/` | 어셈블리 애니메이션 v1·v2, 모션 쇼케이스, 토르소 출력 시뮬레이션 |
+| `hardware/media/` | 최종 구동 영상(실물), 어셈블리 애니메이션 v1·v2, 모션 쇼케이스, 토르소 출력 시뮬레이션 |
 | `hardware/bom/` | 구매 BOM (xlsx + 요약) |
 | `docs/mechanical/` | 기구 설계 상세 문서 5편 (05 = DM4340P 변경) |
 | `firmware/` | Teensy 4.1 펌웨어 (BNO085 쿼터니언 송신) |
