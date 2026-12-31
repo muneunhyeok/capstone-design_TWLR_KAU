@@ -19,5 +19,5 @@
 
 설정 파일: [`host/odrive_can_setup.odrivetool.py`](../../host/odrive_can_setup.odrivetool.py) · [`host/dm4340p_setup.md`](../../host/dm4340p_setup.md)
 
-> 상태 (2026-12-10): 밸런싱 · 스쿼트 · 롤 · 주행 · 선회 · 게임패드 조종까지 실물 확인 (코드 v6.2, [`twlr_balance/`](../../twlr_balance/)). 12-05 ODrive 고장으로 **바퀴 드라이버를 BCB5910CND 로 교체 중** — 노드 응답 확인 단계 ([10](10-wheel-driver-bcb5910cnd.md)). ROS 2 패키지는 아직 없습니다 (계획: [08 §4](08-next-motions-roadmap.md#4-ros-2-로-올리기)).
+> 상태 (2026-12): 밸런싱 · 스쿼트 · 롤 · 주행 · 선회 · 게임패드 조종까지 실물 확인 (코드 v6.2, [`twlr_balance/`](../../twlr_balance/)). 12-05 ODrive 고장으로 **바퀴 드라이버를 BCB5910CND 로 교체 완료**, 교체 후 [최종 구동](../../hardware/media/final-demo.mp4) 확인 (BCB 용 코드는 아직 저장소에 없음, [10](10-wheel-driver-bcb5910cnd.md)). ROS 2 패키지는 아직 없습니다 (계획: [08 §4](08-next-motions-roadmap.md#4-ros-2-로-올리기)).
 > 01–03 은 10월 계획 기준이라 CAN 버스 구성 · ODrive 모드 · 노드 번호가 실제와 다릅니다 → [07 §1 차이표](07-balancing-v3-teensy.md#10월-계획-문서01와-달라진-점).

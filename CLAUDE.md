@@ -19,7 +19,7 @@ KAU 캡스톤디자인 2조 KAU_Dynamics 의 이륜 레그형 밸런싱 로봇 T
 
 | 경로 | 내용 |
 |---|---|
-| `twlr_balance/` | **지금 실제로 쓰는 코드.** Khadas `~/twlr_balance` 에 그대로 올리는 배포 폴더 — 파이썬 v6.2 (`main_teensy.py`, `config.py`, `gamepad.py` …) + Teensy 펌웨어 `firmware/twlr_bridge/` v5.8 |
+| `twlr_balance/` | **ODrive 로 돌리던 12-05 까지의 코드** (BCB5910CND 용 최종 코드는 아직 안 올라옴). Khadas `~/twlr_balance` 에 그대로 올리는 배포 폴더 — 파이썬 v6.2 (`main_teensy.py`, `config.py`, `gamepad.py` …) + Teensy 펌웨어 `firmware/twlr_bridge/` v5.8 |
 | `firmware/bringup/` | 단품 시험 스케치 (DM4340P 설정 · 동시 구동 · 고관절 스윕) |
 | `docs/electronics/` | 01–03 = 10월 계획(실제와 다름), 04–06 = 고관절 bring-up, 07 = 밸런싱 v3, 08 = 로드맵, 09 = v4 → v6.2 시험 기록, 10 = 바퀴 드라이버 교체, `test-logs/` = 시험 원자료 |
 | `docs/mechanical/`, `hardware/` | 기구 설계 · 해석 · CAD · STL · BOM |
@@ -32,7 +32,7 @@ KAU 캡스톤디자인 2조 KAU_Dynamics 의 이륜 레그형 밸런싱 로봇 T
 ## 하드웨어 기준 (2026-12)
 
 - 고관절: Damiao **DM-J4340P-2EC ×2** — CAN ID 1 = L (Master 0x11), 2 = R (Master 0x12), MIT 모드, PMAX 12.5 · VMAX 10 · TMAX 28
-- 바퀴: 누리로봇 WA172 인휠 ×2. 드라이버는 **ODrive 3.6 (노드 3 = L, 4 = R) 이 12-05 고장 → 누리로봇 BCB5910CND 로 교체 중** (`docs/electronics/10`)
+- 바퀴: 누리로봇 WA172 인휠 ×2. 드라이버는 **ODrive 3.6 (노드 3 = L, 4 = R) 이 12-05 고장 → 누리로봇 BCB5910CND 로 교체 완료** (노드 3 · 4, 12-10 실측. `docs/electronics/10`). `twlr_balance/` 의 코드는 아직 ODrive 용이고, BCB 용 최종 코드는 저장소에 없다
 - Teensy 4.1: **CAN1 1 Mbps 한 줄**에 모터 4개, 힙 500 Hz · 밸런싱 250 Hz. IMU BNO085 는 I²C
 - 상위: Khadas VIM4 (Ubuntu 24.04, aarch64), 노트북에서 SSH. **ROS 2 는 아직 실물 구동에 쓰지 않는다**
 - 전원: 6S 22.2 V 5200 mAh
