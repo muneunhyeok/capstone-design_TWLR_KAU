@@ -9,7 +9,8 @@ Fusion 360 문서: **`TWLR_assembly_AK45`** — 컴포넌트 31, 오컬런스 55
 
 ![TWLR assembly](images/assembly_iso.png)
 
-▶ **어셈블리 애니메이션 v2** (링크부 → 토르소부 → 결합, 36 s): [`media/assembly-animation-v2.mp4`](media/assembly-animation-v2.mp4)
+▶ **최종 구동 영상 (실물)** (스쿼트 · 롤링 · 밸런싱 · 선회 · 주행, 52 s): [`media/final-demo.mp4`](media/final-demo.mp4)
+· **어셈블리 애니메이션 v2** (링크부 → 토르소부 → 결합, 36 s): [`media/assembly-animation-v2.mp4`](media/assembly-animation-v2.mp4)
 · **모션 쇼케이스** (SQUAT · ROLL · DRIVE · TURN, 42 s): [`media/motion-showcase.mp4`](media/motion-showcase.mp4)
 · 토르소 출력 시뮬레이션 (Cura): [`media/torso-print-sim-cura.mp4`](media/torso-print-sim-cura.mp4)
 · v1 (27 s): [`media/assembly-animation.mp4`](media/assembly-animation.mp4)
@@ -167,7 +168,7 @@ hardware/
 │   └── README.md                    슬라이서 설정
 ├── analysis/         재현 가능한 파이썬 해석 스크립트 + 결과 (DM4340P 기본, AK45 재현 가능)
 ├── bom/              구매 BOM (xlsx + 요약)
-├── media/            어셈블리 애니메이션 v1·v2, 모션 쇼케이스, 토르소 출력 시뮬레이션
+├── media/            최종 구동 영상(실물), 어셈블리 애니메이션 v1·v2, 모션 쇼케이스, 토르소 출력 시뮬레이션
 └── images/
 ```
 
