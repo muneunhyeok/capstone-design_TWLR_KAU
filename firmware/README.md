@@ -14,7 +14,7 @@
 
 **[`../twlr_balance/firmware/twlr_bridge/`](../twlr_balance/firmware/twlr_bridge/)** — CAN1 하나에 DM4340P ×2 + ODrive, BNO085, 힙 500 Hz · 밸런싱 250 Hz, 스쿼트 · 롤 · 일어서기 궤적 생성, 안전. 파이썬 `main_teensy.py` v6.2 와 짝(상태 패킷 200 B). 처음 구조: [07](../docs/electronics/07-balancing-v3-teensy.md) · 이후 진행: [09](../docs/electronics/09-balancing-v5-v6-tests.md)
 
-> 바퀴 드라이버를 ODrive 3.6 → 누리로봇 BCB5910CND 로 바꾸는 중이라 바퀴 CAN 계층이 바뀔 예정입니다. 4모터 시험 스케치 `twlr_4motor_test` 는 실물 확인 후 `bringup/` 에 추가합니다 → [10](../docs/electronics/10-wheel-driver-bcb5910cnd.md)
+> 바퀴 드라이버를 ODrive 3.6 → 누리로봇 BCB5910CND 로 교체 완료했습니다. 위 펌웨어(v5.8)는 ODrive 용이고, BCB 용 최종 펌웨어와 4모터 시험 스케치 `twlr_4motor_test` 는 아직 저장소에 없습니다 → [10](../docs/electronics/10-wheel-driver-bcb5910cnd.md)
 
 ## (10월) 통합 펌웨어 계획
 
